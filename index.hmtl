@@ -1,0 +1,85 @@
+Ну и куда же без деньжат - не забывай, нам ещё парные кроссы брать.
+Так что, пенсия, не пропадай. Я на связи: если что, в аптеку за таблеточками тебе сбегаю.
+С днём рождения.
+Я очень надеюсь, что, прочитав этот текст, ты поняла: всё это время главным сокровищем была ты.
+Надеюсь, в этот раз получилось не скучно. Я пошёл мультики смотреть.
+
+P.S. Купишь мне сладкий подарок с пенсии!!;
+
+let progress=JSON.parse(localStorage.getItem("treasure"))||[0,0,0,0,0];
+
+document.querySelectorAll(".chest").forEach(ch=>{
+  if(progress[ch.dataset.id]) ch.classList.add("open");
+  ch.onclick=()=>openChest(ch.dataset.id);
+});
+
+function openChest(id){
+  if(progress[id]) return;
+  showQuestion(id);
+}
+
+function showQuestion(id){
+  const q=questions[id];
+  const modal=document.createElement("div");
+  modal.className="modal";
+  modal.innerHTML=
+    <div class="scroll">
+      <h3>${q.q}</h3>
+      <div class="answers">
+        ${q.a.map((t,i)=><button onclick="answer(${id},${i})">${["A","B","C"][i]}. ${t}</button>).join("")}
+      </div>
+      <div id="msg" class="small"></div>
+    </div>;
+  document.body.appendChild(modal);
+}
+
+function answer(id,i){
+  const q=questions[id];
+  if(i!==q.c){
+    document.getElementById("msg").innerText="Подумай лучше";
+    return;
+  }
+  progress[id]=1;
+  localStorage.setItem("treasure",JSON.stringify(progress));
+  document.querySelectorAll(".modal").forEach(m=>m.remove());
+  document.querySelector(.chest[data-id="${id}"]).classList.add("open");
+
+  if(id<4){
+    rewardScroll(q.reward);
+  }else{
+    finalScroll();
+  }
+}
+
+function rewardScroll(text){
+  const m=document.createElement("div");
+  m.className="modal";
+  m.innerHTML=
+    <div class="scroll">
+      <h3>Сокровище найдено</h3>
+      <p>Подарок: <b>${text}</b></p>
+      <p><b>Сделай скриншот и отправь мне в TG</b></p>
+      <button onclick="this.closest('.modal').remove()">Продолжить путь</button>
+    </div>;
+  document.body.appendChild(m);
+}
+
+function finalScroll(){
+  const m=document.createElement("div");
+  m.className="modal";
+  m.innerHTML=
+    <div class="scroll">
+      <h2>Последнее сокровище</h2>
+      <p style="white-space:pre-line">${finalText}</p>
+    </div>`;
+  document.body.appendChild(m);
+}
+
+const music=document.getElementById("music");
+document.getElementById("musicBtn").onclick=()=>{
+  if(music.paused){music.play();music.volume=0.2}
+  else music.pause();
+};
+</script>
+</body>
+</html>
